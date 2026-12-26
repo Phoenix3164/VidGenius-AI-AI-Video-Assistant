@@ -27,6 +27,23 @@ def download_youtube_audio(url: str) -> str:
         "noplaylist": True,
     }
 
+    cookie_path = "/etc/secrets/youtube_cookies.txt"
+
+    if os.path.exists(cookie_path):
+        ydl_opts["cookiefile"] = cookie_path
+
+    with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+        info = ydl.extract_info(url, download=True)
+        filename = ydl.prepare_filename(info)
+        wav_path = os.path.splitext(filename)[0] + ".wav"
+
+    if not os.path.exists(wav_path):
+        raise FileNotFoundError(f"Downloaded WAV file not found: {wav_path}")
+
+    return wav_path
+
+    
+
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
         info = ydl.extract_info(url, download=True)
         filename = ydl.prepare_filename(info)
