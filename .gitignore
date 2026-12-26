@@ -1,0 +1,49 @@
+
+# Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment Variables & API Keys
+.env
+.env.*
+!.env.example
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Model & Cache Files
+*.pt
+*.pth
+*.bin
+.cache/
+huggingface_cache/
+
+# ChromaDB / Vector Database
+chroma_db/
+chroma/
+
+# Audio & Video Files
+*.mp3
+*.wav
+*.mp4
+*.m4a
+*.webm
+
+# Generated Outputs
+outputs/
+temp/
+tmp/
+*.log
+
+# IDE & Editor
+.vscode/
+.idea/
+
+# OS Files
+.DS_Store
+Thumbs.db
+desktop.ini
